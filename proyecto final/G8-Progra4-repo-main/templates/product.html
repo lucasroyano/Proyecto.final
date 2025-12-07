@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .product-card-shadow {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .product-card-shadow:hover {
+        transform: translateY(-5px);
+    }
+</style>
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <div class="position-relative rounded-lg overflow-hidden product-card-shadow"
+                style="border-radius: 20px; background-color: #fff;">
+                {% if object.video %}
+                <video autoplay loop muted playsinline class="img-fluid w-100" style="object-fit: cover;">
+                    <source src="{{ object.video.url }}" type="video/mp4">
+                </video>
+                {% else %}
+                {% if object.image %}
+                <img src="{{ object.image.url }}" alt="{{ object.title }}" class="img-fluid w-100"
+                    style="object-fit: cover;">
+                {% else %}
+                <div class="d-flex align-items-center justify-content-center bg-light" style="height: 500px;"><i
+                        class="fas fa-image fa-5x text-muted"></i></div>
+                {% endif %}
+                {% endif %}
+                {% if object.discount_price %}
+                <div class="position-absolute top-0 right-0 m-3"><span class="badge badge-danger px-3 py-2 shadow-sm"
+                        style="font-size: 1rem; border-radius: 50px;">OFERTA</span></div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6 pl-md-5">
+            <div class="mb-2"><span class="badge badge-pill badge-light text-uppercase px-3 py-2"
+                    style="letter-spacing: 1px; color: var(--tkd-blue); border: 1px solid var(--tkd-blue);">{{ object.category.title }}</span></div>
+            <h1 class="display-4 font-weight-bold mb-3" style="color: #2c3e50; letter-spacing: -1px;">{{ object.title }}
+            </h1>
+
+            <div class="mb-4 d-flex align-items-baseline">
+                {% if object.discount_price %}
+                <span class="h3 text-muted mr-3" style="text-decoration: line-through; opacity: 0.6;">${{ object.price }}</span>
+                <span class="h1 font-weight-bold text-danger mb-0">${{ object.discount_price }}</span>
+                {% else %}
+                <span class="h1 font-weight-bold mb-0" style="color: var(--tkd-blue);">${{ object.price }}</span>
+                {% endif %}
+            </div>
+
+            <div class="mb-5">
+                <p class="lead text-muted" style="line-height: 1.8; font-size: 1.1rem;">{{ object.description }}</p>
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'core:add-to-cart' object.slug %}" class="btn btn-primary btn-lg w-100 shadow-sm"
+                    style="border-radius: 50px; padding: 15px 0;"><i class="fas fa-shopping-cart mr-2"></i>Agregar al
+                    carrito</a>
+                <div class="mt-3 text-center"><small class="text-muted"><i class="fas fa-shield-alt mr-1"></i> Compra
+                        segura garantizada</small></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Review Section -->
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="font-weight-bold mb-4" style="color: #2c3e50;">Reseñas y Calificaciones</h3>
+
+            <!-- Reviews List -->
+            <div class="mb-5">
+                {% if reviews %}
+                {% for review in reviews %}
+                <div class="card mb-3 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title font-weight-bold">{{ review.user.username }}</h5>
+                        <div class="mb-2">
+                            {% with ''|center:review.rating as range %}
+                            {% for _ in range %}
+                            <i class="fas fa-star text-warning"></i>
+                            {% endfor %}
+                            {% endwith %}
+                            <span class="text-muted ml-2 small">{{ review.created_at|date:"d M Y" }}</span>
+                        </div>
+                        <p class="card-text">{{ review.comment }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted">Aún no hay reseñas para este producto. ¡Sé el primero en opinar!</p>
+                {% endif %}
+            </div>
+
+            <!-- Review Form -->
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-body">
+                    <h4 class="font-weight-bold mb-3">Deja tu opinión</h4>
+                    {% if user.is_authenticated %}
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="id_rating">Puntuación:</label>
+                            {{ form.rating }}
+                        </div>
+                        <div class="form-group">
+                            <label for="id_comment">Comentario:</label>
+                            {{ form.comment }}
+                        </div>
+                        <button type="submit" class="btn btn-primary shadow-sm">Publicar Reseña</button>
+                    </form>
+                    {% else %}
+                    <p class="mb-0">
+                        <a href="{% url 'account_login' %}?next={{ request.path }}" class="font-weight-bold">Inicia
+                            sesión</a> para dejar una reseña.
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

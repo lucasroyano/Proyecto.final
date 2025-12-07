@@ -1,0 +1,525 @@
+/* ========================================
+   TAEKWONDO TEAM - Premium Theme
+   Korean Martial Arts Inspired Design
+   ======================================== */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@600;700;800;900&display=swap');
+
+/* ========================================
+   CSS Variables - Korean Flag Colors
+   ======================================== */
+:root {
+    /* Primary Colors - Korean Flag Inspired */
+    --tkd-blue: #0047AB;           /* Taekwondo Blue (Korean Flag) */
+    --tkd-red: #C60C30;            /* Korean Flag Red */
+    --tkd-white: #FFFFFF;
+    
+    /* Background Colors */
+    --bg-dark: #0A0E27;            /* Deep Navy */
+    --bg-darker: #050714;          /* Darker Navy */
+    --bg-card: #141B3D;            /* Card Background */
+    --bg-card-hover: #1A2347;      /* Card Hover */
+    
+    /* Accent Colors */
+    --accent-blue-light: #0066FF;
+    --accent-blue-glow: rgba(0, 71, 171, 0.4);
+    --accent-red-glow: rgba(198, 12, 48, 0.3);
+    
+    /* Text Colors */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8C5D6;
+    --text-muted: #6B7A94;
+    
+    /* Borders & Shadows */
+    --border-color: #1E2A4A;
+    --shadow-blue: 0 4px 20px rgba(0, 71, 171, 0.3);
+    --shadow-blue-hover: 0 8px 30px rgba(0, 71, 171, 0.5);
+}
+
+/* ========================================
+   Global Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Subtle Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../img/taekwondo_pattern.png');
+    background-size: 400px;
+    background-repeat: repeat;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   Navbar Styles
+   ======================================== */
+.navbar {
+    background: rgba(10, 14, 39, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--tkd-blue);
+    box-shadow: 0 4px 20px rgba(0, 71, 171, 0.2);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-brand strong {
+    color: var(--tkd-blue) !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px var(--accent-blue-glow);
+}
+
+.navbar-brand img {
+    border: 2px solid var(--tkd-blue);
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover img {
+    box-shadow: 0 0 25px var(--accent-blue-glow);
+    transform: rotate(5deg);
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--tkd-blue);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--tkd-blue) !important;
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+/* ========================================
+   Hero Section / Carousel
+   ======================================== */
+.carousel,
+.carousel-item,
+.carousel-inner {
+    height: 75vh !important;
+}
+
+.carousel-item .view {
+    background: linear-gradient(135deg, 
+        rgba(0, 71, 171, 0.4) 0%, 
+        rgba(10, 14, 39, 0.8) 50%,
+        rgba(198, 12, 48, 0.3) 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-item .view::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, var(--accent-blue-glow) 0%, transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.carousel-item h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-shadow: 0 0 30px rgba(0, 71, 171, 0.8),
+                 0 4px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: 3px;
+    animation: fadeInUp 1s ease;
+}
+
+.carousel-item p {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    animation: fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   Category Navbar
+   ======================================== */
+.navbar[style*="background-color: #6b0f1a"] {
+    background: linear-gradient(135deg, var(--tkd-blue) 0%, #003380 100%) !important;
+    border-radius: 10px;
+    box-shadow: var(--shadow-blue);
+    border: 1px solid rgba(0, 71, 171, 0.3);
+}
+
+.navbar[style*="background-color: #6b0f1a"] .nav-link {
+    color: var(--tkd-white) !important;
+}
+
+.navbar[style*="background-color: #6b0f1a"] .nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+/* ========================================
+   Product Cards
+   ======================================== */
+.card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--accent-blue-glow) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--tkd-blue);
+    box-shadow: var(--shadow-blue-hover),
+                0 0 40px var(--accent-blue-glow);
+    background: var(--bg-card-hover);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-img-top {
+    transition: transform 0.4s ease;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+.view.overlay {
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.card-body h5 {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card-body h5 a {
+    color: var(--text-primary) !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.card-body h5 a:hover {
+    color: var(--tkd-blue) !important;
+}
+
+.card-body .grey-text {
+    color: var(--text-muted) !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   Price Display
+   ======================================== */
+.blue-text,
+.font-weight-bold.blue-text {
+    color: var(--tkd-blue) !important;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800 !important;
+    text-shadow: 0 0 10px var(--accent-blue-glow);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--tkd-blue) 0%, #003380 100%) !important;
+    border: 2px solid var(--tkd-blue) !important;
+    color: var(--tkd-white) !important;
+    box-shadow: 0 4px 15px var(--accent-blue-glow);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #003380 0%, var(--tkd-blue) 100%) !important;
+    box-shadow: 0 6px 25px rgba(0, 71, 171, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-outline-white {
+    border: 2px solid var(--tkd-white) !important;
+    color: var(--tkd-white) !important;
+    background: transparent !important;
+}
+
+.btn-outline-white:hover {
+    background: var(--tkd-white) !important;
+    color: var(--bg-dark) !important;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-dark {
+    border: 2px solid var(--tkd-blue) !important;
+    color: var(--tkd-blue) !important;
+    background: transparent !important;
+}
+
+.btn-outline-dark:hover {
+    background: var(--tkd-blue) !important;
+    color: var(--tkd-white) !important;
+    box-shadow: var(--shadow-blue);
+}
+
+/* ========================================
+   Pagination
+   ======================================== */
+.pagination .page-link {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--tkd-blue);
+    border-color: var(--tkd-blue);
+    color: var(--tkd-white);
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--tkd-blue);
+    border-color: var(--tkd-blue);
+    box-shadow: 0 0 20px var(--accent-blue-glow);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.page-footer {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%) !important;
+    border-top: 3px solid var(--tkd-blue);
+    box-shadow: 0 -4px 20px rgba(0, 71, 171, 0.2);
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   Badges
+   ======================================== */
+.badge-pill,
+.badge-danger {
+    background: linear-gradient(135deg, var(--tkd-red) 0%, #A00A26 100%) !important;
+    box-shadow: 0 2px 10px var(--accent-red-glow);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+}
+
+/* ========================================
+   Alerts
+   ======================================== */
+.alert {
+    border-radius: 10px;
+    border-left: 4px solid var(--tkd-blue);
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* ========================================
+   Container Improvements
+   ======================================== */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   Custom Scrollbar
+   ======================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--tkd-blue) 0%, #003380 100%);
+    border-radius: 6px;
+    border: 2px solid var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #003380 0%, var(--tkd-blue) 100%);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .carousel-item h1 {
+        font-size: 2rem;
+    }
+    
+    .carousel-item p {
+        font-size: 1rem;
+    }
+    
+    .navbar-brand strong {
+        font-size: 1.1rem;
+    }
+    
+    .card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.text-tkd-blue {
+    color: var(--tkd-blue) !important;
+}
+
+.text-tkd-red {
+    color: var(--tkd-red) !important;
+}
+
+.bg-tkd-blue {
+    background-color: var(--tkd-blue) !important;
+}
+
+.bg-tkd-red {
+    background-color: var(--tkd-red) !important;
+}

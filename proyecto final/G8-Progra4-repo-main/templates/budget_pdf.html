@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+    <style type="text/css">
+        body {
+            font-family: 'Helvetica', sans-serif;
+            font-size: 12px;
+            color: #333;
+        }
+
+        h1 {
+            color: #000;
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header-info {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th {
+            border-bottom: 2px solid #333;
+            text-align: left;
+            padding: 5px;
+            font-weight: bold;
+        }
+
+        td {
+            border-bottom: 1px solid #ddd;
+            padding: 5px;
+        }
+
+        .total-section {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .total-row {
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Presupuesto</h1>
+
+    <div class="header-info">
+        <p><strong>Fecha:</strong> {{ today|date:"d/m/Y" }}</p>
+        <p><strong>Cliente:</strong> {{ order.user.username }}</p>
+        <p><strong>Referencia de Orden:</strong> #{{ order.id }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cant.</th>
+                <th>Precio Unit.</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order_item in order.items.all %}
+            <tr>
+                <td>{{ order_item.item.title }}</td>
+                <td>{{ order_item.quantity }}</td>
+                <td>${{ order_item.item.price }}</td>
+                <td>${{ order_item.get_final_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        {% if order.shipping_cost > 0 %}
+        <p>Envío: ${{ order.shipping_cost }}</p>
+        {% endif %}
+
+        {% if order.coupon %}
+        <p style="color: green;">Descuento ({{ order.coupon.code }}): -${{ order.coupon.amount }}</p>
+        {% endif %}
+
+        <div class="total-row">
+            TOTAL: ${{ order.get_total }}
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Este presupuesto es válido por 15 días.</p>
+        <p>Gracias por su preferencia.</p>
+    </div>
+</body>
+
+</html>

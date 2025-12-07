@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+
+  <h2 class="mb-4">Resumen del Pedido</h2>
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+  {% endif %}
+
+  {% if order and order.items.all %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Total</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order_item in order.items.all %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <strong>{{ order_item.item.title }}</strong>
+            <div class="text-muted small">{{ order_item.item.description|truncatechars:80 }}</div>
+          </td>
+          <td>${{ order_item.item.price }}</td>
+          <td>{{ order_item.quantity }}</td>
+          <td>${{ order_item.get_final_price }}</td>
+          <td>
+            <a class="btn btn-sm btn-success" href="{% url 'core:add-to-cart' order_item.item.slug %}">+1</a>
+            <a class="btn btn-sm btn-warning"
+              href="{% url 'core:remove-single-item-from-cart' order_item.item.slug %}">-1</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'core:remove-from-cart' order_item.item.slug %}">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      {% if DISPLAY_COUPON_FORM %}
+      <form class="card p-2" action="{% url 'core:add-coupon' %}" method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+          {{ couponform.code }}
+          <div class="input-group-append">
+            <button class="btn btn-secondary btn-md waves-effect m-0" type="submit">Canjear</button>
+          </div>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+    <div class="col-md-6 mb-4 text-right">
+      {% if order.coupon %}
+      <h5 class="text-success">Cupón aplicado: -${{ order.coupon.amount }}</h5>
+      {% endif %}
+      <h4>Total: <strong>${{ order.get_total }}</strong></h4>
+
+      <div class="d-flex justify-content-end gap-3 mt-3">
+        <a href="{% url 'core:download-budget' %}" class="btn btn-outline-info btn-lg">
+          <i class="fas fa-file-pdf mr-2"></i> Presupuesto
+        </a>
+        <a href="{% url 'core:home' %}" class="btn btn-outline-secondary btn-lg">
+          Seguir comprando
+        </a>
+        <a href="{% url 'core:payment' %}" class="btn btn-primary btn-lg">
+          Pagar con MercadoPago
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="text-center py-5">
+    <h4>Tu carrito está vacío</h4>
+    <a href="{% url 'core:home' %}" class="btn btn-outline-primary mt-3">Seguir comprando</a>
+  </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}

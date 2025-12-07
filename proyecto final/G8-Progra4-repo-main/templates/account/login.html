@@ -1,0 +1,459 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Taekwondo Team</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Rajdhani', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #000000 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    /* Animated Background */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("{% static 'img/taekwondo_bg.png' %}") center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 0;
+      animation: subtleZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleZoom {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    /* Floating particles effect */
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    .particle:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0);
+      }
+
+      25% {
+        transform: translateY(-30px) translateX(20px);
+      }
+
+      50% {
+        transform: translateY(-60px) translateX(-20px);
+      }
+
+      75% {
+        transform: translateY(-30px) translateX(30px);
+      }
+    }
+
+    /* Main Container with Glassmorphism */
+    .login-container {
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 60px 50px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(220, 38, 38, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+      border: 2px solid rgba(220, 38, 38, 0.2);
+      animation: containerGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes containerGlow {
+      0% {
+        box-shadow: 0 30px 80px rgba(220, 38, 38, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      100% {
+        box-shadow: 0 30px 80px rgba(220, 38, 38, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    /* Logo Section */
+    .logo {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .logo-wrapper {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .logo img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #dc2626;
+      box-shadow: 0 0 30px rgba(220, 38, 38, 0.6);
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .logo h1 {
+      background: linear-gradient(135deg, #dc2626 0%, #ff6b6b 50%, #dc2626 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Rajdhani', sans-serif;
+      text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+    }
+
+    .logo p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    /* Korean-inspired decorative elements */
+    .decorative-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #dc2626, transparent);
+      margin: 20px auto;
+      position: relative;
+    }
+
+    .decorative-line::before,
+    .decorative-line::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #dc2626;
+      border-radius: 50%;
+      top: -2.5px;
+    }
+
+    .decorative-line::before {
+      left: -15px;
+    }
+
+    .decorative-line::after {
+      right: -15px;
+    }
+
+    /* Form Section */
+    .social-login h2 {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 15px;
+      border: 2px solid rgba(220, 38, 38, 0.3);
+      background: rgba(30, 30, 30, 0.6);
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #dc2626;
+      background: rgba(30, 30, 30, 0.8);
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      padding: 18px 20px;
+      border: none;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-decoration: none;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-submit:hover::before {
+      left: 100%;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(220, 38, 38, 0.6);
+    }
+
+    .btn-submit:active {
+      transform: translateY(-1px);
+    }
+
+    /* Links */
+    .signup-link {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .signup-link a {
+      color: #dc2626;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .signup-link a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+
+    .signup-link a:hover::after {
+      width: 100%;
+    }
+
+    .signup-link a:hover {
+      color: #ff6b6b;
+    }
+
+    /* Features Section */
+    .features {
+      margin-top: 35px;
+      padding-top: 35px;
+      border-top: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      transition: all 0.3s ease;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .feature:hover {
+      background: rgba(220, 38, 38, 0.1);
+      transform: translateX(5px);
+    }
+
+    .feature svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+      color: #dc2626;
+      flex-shrink: 0;
+    }
+
+    /* Martial Arts Belt Decoration */
+    .belt-decoration {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #dc2626, #000, #dc2626, transparent);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 40px 30px;
+      }
+
+      .logo h1 {
+        font-size: 28px;
+      }
+
+      .logo img {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <div class="login-container">
+    <div class="belt-decoration"></div>
+
+    <div class="logo">
+      <div class="logo-wrapper">
+        <img src="{% static 'img/taekwondo_logo.png' %}" alt="Taekwondo Team">
+      </div>
+      <h1>Taekwondo Team</h1>
+      <div class="decorative-line"></div>
+      <p>Inicia sesión para continuar tu entrenamiento</p>
+    </div>
+
+    <div class="social-login">
+      <h2>Iniciar Sesión</h2>
+    </div>
+
+    <form class="login" method="POST" action="{% url 'account_login' %}">
+      {% csrf_token %}
+      {% if redirect_field_value %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+      {% endif %}
+      <div class="input-group">
+        <input type="text" name="login" placeholder="👤 Usuario o Email" required>
+      </div>
+      <div class="input-group">
+        <input type="password" name="password" placeholder="🔒 Contraseña" required>
+      </div>
+      <button type="submit" class="btn-submit">
+        Entrar al Dojang
+      </button>
+    </form>
+
+    <div class="signup-link">
+      <a href="/accounts/signup/">¿No tienes cuenta? Únete al equipo</a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Compra segura con MercadoPago
+      </div>
+      <div class="feature">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        Carrito de compras personalizado
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

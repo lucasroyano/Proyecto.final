@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load static %}
+{% static 'img/taekwondo_hero.png' as hero_image_url %}
+
+<main>
+  <!--Carousel Wrapper-->
+  <div id="carousel-example-1z" class="carousel slide carousel-fade pt-4" data-ride="carousel">
+
+    <!--Indicators-->
+    <ol class="carousel-indicators">
+      <li data-target="#carousel-example-1z" data-slide-to="0" class="active"></li>
+      <li data-target="#carousel-example-1z" data-slide-to="1"></li>
+      <li data-target="#carousel-example-1z" data-slide-to="2"></li>
+    </ol>
+    <!--/.Indicators-->
+
+    <!--Slides-->
+    <div class="carousel-inner" role="listbox">
+
+      <!--First slide-->
+      <div class="carousel-item active">
+        <div class="view"
+          style="background-image: url({{ hero_image_url }}); background-repeat: no-repeat; background-size: cover; background-position: center;">
+
+          <!-- Mask & flexbox options-->
+          <div class="mask rgba-black-strong d-flex justify-content-center align-items-center">
+
+            <!-- Content -->
+            <div class="text-center white-text mx-5 wow fadeIn">
+              <h1 class="mb-4">
+                <strong>TAEKWONDO TEAM</strong>
+              </h1>
+
+              <p>
+                <strong>Equipamiento profesional de Taekwondo</strong>
+              </p>
+
+              <p class="mb-4 d-none d-md-block">
+                <strong>La mejor calidad en Doboks, Cinturones, Protecciones y más. Entrena con lo mejor.</strong>
+              </p>
+
+              <a href="#productos" class="btn btn-outline-white btn-lg">Ver Productos
+                <i class="fas fa-shopping-cart ml-2"></i>
+              </a>
+            </div>
+            <!-- Content -->
+
+          </div>
+          <!-- Mask & flexbox options-->
+
+        </div>
+      </div>
+      <!--/First slide-->
+
+    </div>
+    <!--/.Slides-->
+
+    <!--Controls-->
+    <a class="carousel-control-prev" href="#carousel-example-1z" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class=" sr-only">Anterior</span>
+    </a>
+    <a class="carousel-control-next" href="#carousel-example-1z" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Siguiente</span>
+    </a>
+    <!--/.Controls-->
+
+  </div>
+  <!--/.Carousel Wrapper-->
+
+  <div class="container">
+
+    <!-- Motivational Section -->
+    <section class="text-center py-5 wow fadeIn">
+      <h2 class="h1-responsive font-weight-bold text-tkd-red mb-4">
+        <i class="fas fa-fire pr-2"></i> ESPÍRITU MARCIAL
+      </h2>
+
+      <div class="row justify-content-center mb-5">
+        <div class="col-md-10">
+          <div class="card"
+            style="background: linear-gradient(135deg, rgba(10,14,39,0.9) 0%, rgba(20,27,61,0.9) 100%); border: 1px solid var(--tkd-blue);">
+            <div class="card-body p-5">
+              <i class="fas fa-quote-left fa-2x text-tkd-blue mb-4"></i>
+              <h3 class="font-weight-bold" style="font-family: 'Montserrat', sans-serif; font-style: italic;">
+                "El dolor es temporal, la gloria es para siempre. Equípate como un campeón."
+              </h3>
+              <i class="fas fa-quote-right fa-2x text-tkd-blue mt-4"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-5 mb-4">
+          <div class="card h-100" style="background: rgba(255,255,255,0.05); border-left: 4px solid var(--tkd-blue);">
+            <div class="card-body d-flex align-items-center justify-content-center">
+              <p class="mb-0 font-weight-bold h5">"No se trata de ser el mejor, sino de ser mejor que ayer."</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5 mb-4">
+          <div class="card h-100" style="background: rgba(255,255,255,0.05); border-left: 4px solid var(--tkd-red);">
+            <div class="card-body d-flex align-items-center justify-content-center">
+              <p class="mb-0 font-weight-bold h5">"Invierte en tu pasión. Tu equipamiento es tu armadura."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/Motivational Section-->
+
+    <!--Navbar-->
+    <nav class="navbar navbar-expand-lg navbar-dark mt-3 mb-5" style="background-color: #6b0f1a;">
+
+      <!-- Navbar brand -->
+      <span class="navbar-brand">Categorías:</span>
+
+      <!-- Collapse button -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#basicExampleNav"
+        aria-controls="basicExampleNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible content -->
+      <div class="collapse navbar-collapse" id="basicExampleNav">
+
+        <!-- Links -->
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item {% if not request.GET.category %}active{% endif %}">
+            <a class="nav-link" href="{% url 'core:home' %}">Todas
+              {% if not request.GET.category %}<span class="sr-only">(current)</span>{% endif %}
+            </a>
+          </li>
+          {% for category in categories %}
+          <li class="nav-item {% if request.GET.category == category.slug %}active{% endif %}">
+            <a class="nav-link" href="?category={{ category.slug }}">{{ category.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+        <!-- Links -->
+
+        <form class="form-inline">
+          <div class="md-form my-0">
+            <input class="form-control mr-sm-2" type="text" placeholder="Buscar" aria-label="Buscar">
+          </div>
+        </form>
+      </div>
+      <!-- Collapsible content -->
+
+    </nav>
+    <!--/.Navbar-->
+
+    <!--Section: Products v.3-->
+    <section id="productos" class="text-center mb-4">
+
+      <h2 class="h1-responsive font-weight-bold text-center my-5 text-tkd-blue">
+        RECOMENDADOS PARA TI
+      </h2>
+
+      <div class="row wow fadeIn">
+
+        {% for item in object_list %}
+        <div class="col-lg-3 col-md-6 mb-4">
+
+          <div class="card">
+
+            <div class="view overlay">
+              {% if item.preview_image %}
+              <img src="{{ item.preview_image.url }}" class="card-img-top" alt="{{ item.title }}"
+                style="height: 200px; object-fit: cover;">
+              {% elif item.image %}
+              <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}"
+                style="height: 200px; object-fit: cover;">
+              {% else %}
+              <div class="card-img-top"
+                style="height: 200px; background: linear-gradient(135deg, #0047AB 0%, #003380 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px; text-align: center; padding: 20px;">
+                {{ item.title }}
+              </div>
+              {% endif %}
+              <a href="{{ item.get_absolute_url }}">
+                <div class="mask rgba-white-slight"></div>
+              </a>
+            </div>
+
+            <div class="card-body text-center">
+              <a href="" class="grey-text">
+                <h5>{{ item.category.title }}</h5>
+              </a>
+              <h5>
+                <strong>
+                  <a href="{{ item.get_absolute_url }}" class="dark-grey-text">{{ item.title }}</a>
+                </strong>
+              </h5>
+
+              <h4 class="font-weight-bold blue-text">
+                <strong>$
+                  {% if item.discount_price %}
+                  {{ item.discount_price }}
+                  {% else %}
+                  {{ item.price }}
+                  {% endif %}
+                </strong>
+              </h4>
+
+              <p class="card-text text-muted small mt-2">
+                {{ item.description|truncatewords:15 }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+        {% endfor %}
+      </div>
+
+    </section>
+    <!--Section: Products v.3-->
+
+    <!--Pagination-->
+
+    {% if is_paginated %}
+    <nav class="d-flex justify-content-center wow fadeIn">
+      <ul class="pagination pg-blue">
+
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+            <span class="sr-only">Anterior</span>
+          </a>
+        </li>
+        {% endif %}
+
+        <li class="page-item active">
+          <a class="page-link" href="?page={{ page_obj.number }}">{{ page_obj.number }}
+            <span class="sr-only">(current)</span>
+          </a>
+        </li>
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+            <span class="sr-only">Siguiente</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+
+  </div>
+</main>
+
+{% endblock content %}
